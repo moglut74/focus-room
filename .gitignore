@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+Thumbs.db
+
+# local scratch files, not part of the app
+bank-table.cjs
+build-river-paths.cjs
+build-scene.cjs
+polluted-river.svg
+preview.html
+river-paths.json
+scene-template.svg

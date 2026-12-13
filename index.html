@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-room="cozy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Focus Room — a calm Pomodoro timer with immersive focus rooms, ambient sound, tasks, session history and a productivity heatmap." />
+    <meta name="theme-color" content="#17120e" />
+    <title>Focus Room</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23ea8a5f'/%3E%3Cpath d='M16 7c-4 0-6 2.4-6 6v12h12V13c0-3.6-2-6-6-6Z' fill='%232a1409'/%3E%3C/svg%3E" />
+    <script>
+      (function () {
+        try {
+          var colors = {
+            cozy: '#17120e',
+            rainy: '#0b1117',
+            forest: '#0a1310',
+            minimal: '#f3f2ee'
+          };
+          var stored = JSON.parse(localStorage.getItem('focusroom:v2:settings') || 'null');
+          var room = stored && stored.room;
+          if (!colors[room]) {
+            room = stored && stored.theme === 'light' ? 'minimal' : 'cozy';
+          }
+          document.documentElement.dataset.room = room;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', colors[room]);
+        } catch (error) {
+          /* A blocked storage API should never stop the app from rendering. */
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
