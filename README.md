@@ -2,6 +2,8 @@
 
 A calm, premium Pomodoro dashboard built with React and Vite. One timer, one task list, four immersive rooms, live ambient sound, and a record of the work you actually did.
 
+**Live:** https://focus-room-production.up.railway.app
+
 ## Features
 
 - **Customizable Pomodoro timer** — focus, short break and long break lengths, plus rounds before a long break. Timestamp-based countdown that does not drift in background tabs.
@@ -30,6 +32,10 @@ Production build:
 npm run build
 npm run preview
 ```
+
+## Deploy
+
+Railway project `focus-room` deploys the `master` branch of this repository. Every push runs `npm run build` and serves the static `dist/` folder via `serve -s dist` on Railway's injected `$PORT` (see `railway.json`).
 
 ## Project layout
 
